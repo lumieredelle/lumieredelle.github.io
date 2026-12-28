@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumière d'Elle</title>
+<style>
+body{margin:0;font-family:Tahoma,Arial;background:#fdf6ee;color:#4a3220}
+header{text-align:center;padding:22px;background:#fff8f0;border-bottom:2px solid #d9b878}
+.logo{font-size:34px;letter-spacing:2px;color:#8a6420}
+.hero{text-align:center;padding:34px 18px;background:linear-gradient(#fdf6ee,#f7e3d3)}
+.hero h1{font-size:32px;margin:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:20px;max-width:1000px;margin:auto}
+.card{background:#fff;border:1px solid #e8d5b5;border-radius:18px;padding:14px;text-align:center;box-shadow:0 4px 16px #0001}
+.card img{width:100%;height:300px;object-fit:cover;border-radius:14px;background:#f3e7d7}
+.dots span{display:inline-block;width:22px;height:22px;border-radius:50%;margin:4px;border:2px solid #d9b878;cursor:pointer}
+.price{font-weight:bold;color:#8a6420}
+button{background:linear-gradient(45deg,#a97c2f,#d9b878);color:#fff;border:0;padding:13px 22px;border-radius:30px;font-size:17px;cursor:pointer;width:100%}
+.badge{background:#f7e3d3;border-radius:20px;padding:6px 12px;display:inline-block}
+#form{display:none;position:fixed;inset:0;background:#0008;padding:20px}
+.box{background:#fff;max-width:420px;margin:40px auto;padding:22px;border-radius:18px}
+input{width:100%;padding:12px;margin:7px 0;border:1px solid #d9b878;border-radius:10px;box-sizing:border-box}
+footer{text-align:center;padding:24px;color:#8a6420}
+</style>
+</head>
+<body>
+<header><div class="logo">LE</div><div>Lumière d'Elle</div></header>
+<section class="hero">
+<h1>أناقتك تبدأ من هنا</h1>
+<p class="badge">التوصيل مجاني في الدار البيضاء</p>
+</section>
+<main class="grid" id="products"></main>
+<footer>Lumière d'Elle ©</footer>
+
+<div id="form"><div class="box">
+<h2>أكملي طلبك</h2>
+<p id="chosen"></p>
+<input id="name" placeholder="الاسم الكامل">
+<input id="phone" placeholder="رقم الهاتف">
+<input id="city" placeholder="المدينة">
+<input id="address" placeholder="العنوان">
+<p>الدفع عند الاستلام</p>
+<button onclick="send()">اطلبي عبر الواتساب</button>
+<button onclick="form.style.display='none'" style="background:#999;margin-top:8px">إلغاء</button>
+</div></div>
+
+<script>
+const WA="212632225009";
+let selected="";
+const products=[
+{name:"صاك الظهر",price:"الثمن قريبا",img:"backpack.jpg",colors:["black","gray","#b08968","#e6ccb2"]},
+{name:"صاك اليد",price:"الثمن قريبا",img:"tote.jpg",colors:["#e6ccb2","black"]},
+{name:"صاك الكتف",price:"الثمن قريبا",img:"crossbody.jpg",colors:["black"]}
+];
+products.forEach(p=>{
+ document.getElementById("products").innerHTML+=`
+ <div class="card"><img src="${p.img}" alt="${p.name}">
+ <h3>${p.name}</h3>
+ <div class="dots">${p.colors.map(c=>`<span style="background:${c}"></span>`).join("")}</div>
+ <p class="price">${p.price}</p>
+ <button onclick="order('${p.name}')">اطلبي عبر الواتساب</button></div>`;
+});
+function order(name){
+ selected=name;
+ document.getElementById("chosen").textContent=name;
+ document.getElementById("form").style.display="block";
+}
+function send(){
+ const msg=`بغيت نكوموندي: ${selected}%0Aالاسم: ${name.value}%0Aالهاتف: ${phone.value}%0Aالمدينة: ${city.value}%0Aالعنوان: ${address.value}`;
+ window.open(`https://wa.me/${WA}?text=${msg}`);
+}
+</script>
+</body>
+</html>
