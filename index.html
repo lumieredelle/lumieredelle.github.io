@@ -1,74 +1,42 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lumière d'Elle</title>
 <style>
-body{margin:0;font-family:Tahoma,Arial;background:#fdf6ee;color:#4a3220}
-header{text-align:center;padding:22px;background:#fff8f0;border-bottom:2px solid #d9b878}
-.logo{font-size:34px;letter-spacing:2px;color:#8a6420}
-.hero{text-align:center;padding:34px 18px;background:linear-gradient(#fdf6ee,#f7e3d3)}
-.hero h1{font-size:32px;margin:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;padding:20px;max-width:1000px;margin:auto}
-.card{background:#fff;border:1px solid #e8d5b5;border-radius:18px;padding:14px;text-align:center;box-shadow:0 4px 16px #0001}
-.card img{width:100%;height:300px;object-fit:cover;border-radius:14px;background:#f3e7d7}
-.dots span{display:inline-block;width:22px;height:22px;border-radius:50%;margin:4px;border:2px solid #d9b878;cursor:pointer}
-.price{font-weight:bold;color:#8a6420}
-button{background:linear-gradient(45deg,#a97c2f,#d9b878);color:#fff;border:0;padding:13px 22px;border-radius:30px;font-size:17px;cursor:pointer;width:100%}
-.badge{background:#f7e3d3;border-radius:20px;padding:6px 12px;display:inline-block}
-#form{display:none;position:fixed;inset:0;background:#0008;padding:20px}
-.box{background:#fff;max-width:420px;margin:40px auto;padding:22px;border-radius:18px}
-input{width:100%;padding:12px;margin:7px 0;border:1px solid #d9b878;border-radius:10px;box-sizing:border-box}
-footer{text-align:center;padding:24px;color:#8a6420}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:#faf6ef;color:#3d2c1e;text-align:center}
+header{padding:20px}
+header img{width:230px;max-width:75%;mix-blend-mode:multiply}
+.hero{padding:30px 20px 50px}
+.hero h1{font-size:34px;font-weight:normal;letter-spacing:2px;margin-bottom:14px}
+.hero p{font-size:17px;color:#7a6552;line-height:1.7;max-width:520px;margin:auto}
+.btn{display:inline-block;margin-top:26px;background:#25D366;color:#fff;padding:14px 34px;border-radius:30px;text-decoration:none;font-size:17px;font-family:Arial}
+.products{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:20px 16px 60px}
+.card{background:#fff;border-radius:16px;overflow:hidden;width:300px;max-width:92%;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.card img{width:100%;height:300px;object-fit:cover}
+.card h3{font-weight:normal;font-size:21px;margin:16px 10px 6px}
+.card p{color:#7a6552;padding:0 16px 18px;line-height:1.6;font-size:15px}
+footer{padding:26px;color:#9a856e;font-size:14px}
 </style>
 </head>
 <body>
-<header><div class="logo">LE</div><div>Lumière d'Elle</div></header>
+<header>
+<img src="IMG-20261228-WA0882.jpg" alt="Lumière d'Elle">
+</header>
 <section class="hero">
-<h1>أناقتك تبدأ من هنا</h1>
-<p class="badge">التوصيل مجاني في الدار البيضاء</p>
+<h1>Lumière d'Elle</h1>
+<p>Des soins et des parfums choisis avec soin, pour révéler votre éclat naturel au quotidien.</p>
+<a class="btn" href="https://wa.me/212600000000" target="_blank">Commander sur WhatsApp</a>
 </section>
-<main class="grid" id="products"></main>
-<footer>Lumière d'Elle ©</footer>
-
-<div id="form"><div class="box">
-<h2>أكملي طلبك</h2>
-<p id="chosen"></p>
-<input id="name" placeholder="الاسم الكامل">
-<input id="phone" placeholder="رقم الهاتف">
-<input id="city" placeholder="المدينة">
-<input id="address" placeholder="العنوان">
-<p>الدفع عند الاستلام</p>
-<button onclick="send()">اطلبي عبر الواتساب</button>
-<button onclick="form.style.display='none'" style="background:#999;margin-top:8px">إلغاء</button>
-</div></div>
-
-<script>
-const WA="212632225009";
-let selected="";
-const products=[
-{name:"صاك الظهر",price:"الثمن قريبا",img:"backpack.jpg",colors:["black","gray","#b08968","#e6ccb2"]},
-{name:"صاك اليد",price:"الثمن قريبا",img:"tote.jpg",colors:["#e6ccb2","black"]},
-{name:"صاك الكتف",price:"الثمن قريبا",img:"crossbody.jpg",colors:["black"]}
-];
-products.forEach(p=>{
- document.getElementById("products").innerHTML+=`
- <div class="card"><img src="${p.img}" alt="${p.name}">
- <h3>${p.name}</h3>
- <div class="dots">${p.colors.map(c=>`<span style="background:${c}"></span>`).join("")}</div>
- <p class="price">${p.price}</p>
- <button onclick="order('${p.name}')">اطلبي عبر الواتساب</button></div>`;
-});
-function order(name){
- selected=name;
- document.getElementById("chosen").textContent=name;
- document.getElementById("form").style.display="block";
-}
-function send(){
- const msg=`بغيت نكوموندي: ${selected}%0Aالاسم: ${name.value}%0Aالهاتف: ${phone.value}%0Aالمدينة: ${city.value}%0Aالعنوان: ${address.value}`;
- window.open(`https://wa.me/${WA}?text=${msg}`);
-}
-</script>
-</body>
-</html>
+<section class="products">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=800">
+<h3>Parfums</h3>
+<p>Des fragrances élégantes et durables, pour toutes les occasions.</p>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800">
+<h3>Soins du visage</h3>
+<p>Des
